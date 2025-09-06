@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { QdrantVectorStore } from "@langchain/qdrant";
-import { ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
+import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
@@ -21,8 +21,8 @@ export async function POST(request: NextRequest) {
         const retriever = await QdrantVectorStore.fromExistingCollection(
             embeddings,
             {
-                url: 'http://localhost:6333',
-                collectionName: 'learning_langchain'
+                url: process.env.QDRANT_URL,
+                collectionName: process.env.QDRANT_COLLECTION_NAME
             }
         );
 
@@ -69,11 +69,11 @@ export async function POST(request: NextRequest) {
             retrievedDocs,
             response: responseText
         });
-    } catch (error: any) {
+    } catch (error) {
         console.error("An error occurred during the request:", error);
         return NextResponse.json({
             status: false,
-            error: error.message
+            error
         }, { status: 500 });
     }
 }

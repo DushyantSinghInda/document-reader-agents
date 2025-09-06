@@ -1,4 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
@@ -38,8 +37,8 @@ export async function POST(request: NextRequest) {
             splitDocs,
             embeddings,
             {
-                url: 'http://localhost:6333',
-                collectionName: 'learning_langchain'
+                url: process.env.QDRANT_URL,
+                collectionName: process.env.QDRANT_COLLECTION_NAME
             }
         )
 
